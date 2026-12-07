@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Enkon Consultancy Services">
+  <circle cx="32" cy="32" r="30" fill="#17283F" stroke="#C58E2A" stroke-width="4" />
+  <circle cx="32" cy="32" r="21" fill="#F4F2EC" stroke="#C58E2A" stroke-width="2" />
+  <path
+    d="M42.5 28.5c0-6.2-4.8-10.5-11-10.5-6.6 0-11.5 5-11.5 12s5 12 12 12c4.4 0 8-1.8 10.2-4.8l-3.6-2.5c-1.5 1.9-3.7 3-6.4 3-3.9 0-6.8-2.3-7.4-5.9h17.5c.1-.9.2-2 .2-3.3zm-17.6-.8c.7-3.3 3.2-5.4 6.6-5.4 3.4 0 5.8 2.1 6.3 5.4H24.9z"
+    fill="#234723"
+  />
+</svg>
