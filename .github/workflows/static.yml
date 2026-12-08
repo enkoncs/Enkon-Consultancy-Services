@@ -1,5 +1,6 @@
 name: Deploy Enkon Website to GitHub Pages
-
+From: run: npm install
+To: run: npm install --legacy-peer-deps
 on:
   push:
     branches: ["main"]
