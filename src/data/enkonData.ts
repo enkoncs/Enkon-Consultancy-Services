@@ -40,7 +40,7 @@ export const ENKON_IMAGES = {
   about: '/assets/aistudio/IMG_7924_a0474440.jpg',
   process: '/src/assets/images/process_audit_workshop_1796376998424.jpg',
   processVideo: '/assets/aistudio/enkon_audit_briefing_muted.mp4',
-  contact: '/assets/aistudio/1740467333070_e9d3eac7.jpg',
+  contact: '/assets/aistudio/1740467333070_e9d3eac7.jpg', 
 } as const;
 
 export const ENKON_CONTACT = {
