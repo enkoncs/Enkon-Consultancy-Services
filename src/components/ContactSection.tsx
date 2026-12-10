@@ -49,7 +49,6 @@ export function ContactSection({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submittedInquiry, setSubmittedInquiry] = useState<FormState | null>(null);
-  const [imgFailed, setImgFailed] = useState(false);
 
   useEffect(() => {
     if (preselectedStandard) {
@@ -277,23 +276,14 @@ export function ContactSection({
             {/* Matted Client Team Photo Below Contact Info */}
             <div className="card-editorial mt-9 rounded-2xl overflow-hidden border border-border bg-surface p-2">
               <div className="rounded-xl overflow-hidden">
-                {!imgFailed ? (
-                  <img
-                    src={ENKON_IMAGES.contact}
-                    alt="Rohan T. Consultant with a client team following an on-site ISO consultancy and audit session"
-                    referrerPolicy="no-referrer"
-                    loading="lazy"
-                    decoding="async"
-                    onError={() => setImgFailed(true)}
-                    className="w-full aspect-[4/3] object-cover object-center"
-                  />
-                ) : (
-                  <div className="w-full aspect-[4/3] bg-icon-tile flex items-center justify-center p-8 text-center">
-                    <p className="font-display text-lg text-primary">
-                      Direct Scope &amp; Audit Readiness Consultation
-                    </p>
-                  </div>
-                )}
+                <img
+                  src={ENKON_IMAGES.contact}
+                  alt="Rohan T. Consultant with a client team following an on-site ISO consultancy and audit session"
+                  width={3480}
+                  height={2610}
+                  decoding="async"
+                  className="w-full aspect-[4/3] object-cover object-center block"
+                />
               </div>
             </div>
           </div>

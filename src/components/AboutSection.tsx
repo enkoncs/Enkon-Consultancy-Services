@@ -1,183 +1,279 @@
-import { motion } from 'motion/react';
-import { useState } from 'react';
-import {
-  CLIENT_OUTCOMES,
-  ENKON_CONTACT,
-  ENKON_IMAGES,
-  INDUSTRIES_SERVED,
-} from '../data/enkonData';
+import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { GALLERY_PHOTOS } from '../data/enkonData';
 
 export function AboutSection() {
-  const [imgFailed, setImgFailed] = useState(false);
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
+  const slideCount = GALLERY_PHOTOS.length;
+
+  useEffect(() => {
+    if (isPaused || slideCount <= 1) return;
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
+
+    const timer = window.setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % slideCount);
+    }, 4000);
+
+    return () => window.clearInterval(timer);
+  }, [isPaused, slideCount]);
+
+  const handlePrevSlide = () => {
+    setActiveSlide((prev) => (prev - 1 + slideCount) % slideCount);
+  };
+
+  const handleNextSlide = () => {
+    setActiveSlide((prev) => (prev + 1) % slideCount);
+  };
 
   return (
     <section id="about" className="py-24 bg-background overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Top Editorial Split */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-          {/* Left: Matted Documentary Consultation Photo */}
-          <div className="lg:col-span-5 flex flex-col">
-            <div className="card-editorial flex-1 rounded-2xl overflow-hidden border border-border bg-surface p-2">
-              <div className="h-full rounded-xl overflow-hidden">
-                {!imgFailed ? (
-                  <img
-                    src={ENKON_IMAGES.about}
-                    alt="Rohan T. Consultant reviewing ISO documentation and compliance records one-on-one with a client"
-                    referrerPolicy="no-referrer"
-                    loading="lazy"
-                    decoding="async"
-                    onError={() => setImgFailed(true)}
-                    className="w-full h-full min-h-[340px] object-cover object-center"
-                  />
-                ) : (
-                  <div className="w-full h-full min-h-[340px] bg-icon-tile flex items-center justify-center p-8 text-center">
-                    <p className="font-display text-xl text-primary">
-                      Hands-On Plant &amp; Operations Audits
-                    </p>
-                  </div>
-                )}
-              </div>
-            </div>
-            <p className="mt-3 text-xs text-ink-muted">
-              Direct one-on-one documentation reviews, on-site walkthroughs, and leadership
-              alignment across industrial and corporate sites.
-            </p>
-          </div>
-
-          {/* Right: Principal Consultant Story & Principles */}
-          <div className="lg:col-span-7 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center gap-3 mb-3">
-                <span aria-hidden="true" className="h-px w-7 bg-accent" />
-                <p className="text-xs font-semibold tracking-wider text-primary">
-                  About / Enkon Consultancy Services
-                </p>
-              </div>
-              <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-navy text-balance leading-[1.15]">
-                Hands-on management consulting led directly by an experienced Lead Auditor.
-              </h2>
-
-              <p className="mt-5 text-base text-ink-muted leading-relaxed">
-                Many businesses treat ISO certification as a once-a-year paperwork exercise that
-                sits untouched in a cupboard. At Enkon Consultancy Services,{' '}
-                <strong className="font-semibold text-navy">
-                  {ENKON_CONTACT.consultantName}
-                </strong>{' '}
-                works directly with founders, plant heads, and quality teams to turn international
-                standards into clear day-to-day habits that improve delivery reliability, customer
-                trust, and audit confidence.
-              </p>
-
-              {/* Three Practical Advisory Pillars */}
-              <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-6 pt-8 border-t border-border">
-                <div>
-                  <span className="font-mono text-xs font-semibold text-accent">01.</span>
-                  <h3 className="mt-1.5 text-lg font-semibold text-navy">Zero Bloat</h3>
-                  <p className="mt-2 text-sm text-ink-muted leading-relaxed">
-                    Concise SOPs and registers shaped around your existing operations—never generic
-                    copy-paste manuals.
-                  </p>
-                </div>
-                <div>
-                  <span className="font-mono text-xs font-semibold text-accent">02.</span>
-                  <h3 className="mt-1.5 text-lg font-semibold text-navy">Auditor Insight</h3>
-                  <p className="mt-2 text-sm text-ink-muted leading-relaxed">
-                    Every clause is reviewed through a Lead Auditor lens so Stage 1 and Stage 2
-                    assessments hold zero surprises.
-                  </p>
-                </div>
-                <div>
-                  <span className="font-mono text-xs font-semibold text-accent">03.</span>
-                  <h3 className="mt-1.5 text-lg font-semibold text-navy">Lasting Ownership</h3>
-                  <p className="mt-2 text-sm text-ink-muted leading-relaxed">
-                    We train internal champions and coach leadership so your team owns the system
-                    long after certification day.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Clean Unboxed Industries List */}
-            <div className="mt-10 pt-6 border-t border-border">
-              <p className="text-xs font-semibold text-navy mb-2.5">Industries Served</p>
-              <p className="text-sm text-ink-muted leading-relaxed">
-                {INDUSTRIES_SERVED.map((sector, idx) => (
-                  <span key={sector}>
-                    {sector}
-                    {idx < INDUSTRIES_SERVED.length - 1 && (
-                      <span aria-hidden="true" className="mx-2 text-accent/70">
-                        &middot;
-                      </span>
-                    )}
-                  </span>
-                ))}
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Adjacent Client Outcomes & Attributable Proof */}
-        <div className="mt-16 pt-14 border-t border-border">
+        {/* Auto-Sliding Photo Gallery of On-Site Sessions */}
+        <div>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
               <div className="flex items-center gap-3 mb-2">
                 <span aria-hidden="true" className="h-px w-6 bg-accent" />
                 <p className="text-xs font-semibold tracking-wider text-primary">
-                  Client Outcomes
+                  Client Outcomes &amp; On-Site Sessions
                 </p>
               </div>
-              <h3 className="text-2xl sm:text-3xl font-semibold text-navy">
+              <h2 className="text-2xl sm:text-3xl font-semibold text-navy">
                 Measured audit results across manufacturing and logistics.
-              </h3>
+              </h2>
+            </div>
+
+            {/* Carousel Controls */}
+            <div className="flex items-center gap-2 shrink-0">
+              <span className="font-mono text-xs font-medium text-ink-muted tabular-nums mr-2">
+                {String(activeSlide + 1).padStart(2, '0')} / {String(slideCount).padStart(2, '0')}
+              </span>
+              <button
+                type="button"
+                onClick={() => setIsPaused((prev) => !prev)}
+                aria-label={isPaused ? 'Resume automatic slideshow' : 'Pause automatic slideshow'}
+                title={isPaused ? 'Play slideshow' : 'Pause slideshow'}
+                className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-border bg-surface text-navy hover:border-accent hover:text-primary transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                {isPaused ? (
+                  <Play className="w-4 h-4" aria-hidden="true" />
+                ) : (
+                  <Pause className="w-4 h-4" aria-hidden="true" />
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={handlePrevSlide}
+                aria-label="Previous photo"
+                className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-border bg-surface text-navy hover:border-accent hover:text-primary transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={handleNextSlide}
+                aria-label="Next photo"
+                className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-border bg-surface text-navy hover:border-accent hover:text-primary transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                <ChevronRight className="w-4 h-4" aria-hidden="true" />
+              </button>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-            {CLIENT_OUTCOMES.map((outcome, idx) => (
-              <motion.figure
-                key={outcome.id}
-                initial={{ opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{
-                  duration: 0.4,
-                  delay: idx * 0.08,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-                className="card-editorial relative overflow-hidden bg-surface border border-border hover:border-accent/60 rounded-2xl p-6 sm:p-8 flex flex-col justify-between"
-              >
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-navy via-accent to-primary opacity-80"
-                />
-                <div>
-                  <div className="flex flex-wrap items-baseline justify-between gap-3 pb-4 border-b border-border/80">
-                    <span className="font-display text-2xl sm:text-3xl font-semibold text-primary tabular-nums">
-                      {outcome.metric}
-                    </span>
-                    <span className="font-mono text-xs font-medium text-accent tabular-nums">
-                      {outcome.timeframe}
-                    </span>
+          {/* Executive Auto-Sliding Photo Gallery */}
+          <div
+            className="card-editorial relative rounded-2xl border border-border bg-surface p-2 sm:p-3 overflow-hidden"
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+            onFocusCapture={() => setIsPaused(true)}
+            onBlurCapture={() => setIsPaused(false)}
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Enkon Consultancy Services Client Sessions Photo Gallery"
+          >
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-navy via-accent to-primary opacity-85"
+            />
+
+            <div className="relative overflow-hidden rounded-xl bg-navy w-full h-[300px] sm:h-[440px] lg:h-[520px]">
+              {GALLERY_PHOTOS.map((photo, idx) => {
+                const isActive = idx === activeSlide;
+                return (
+                  <div
+                    key={photo.id}
+                    aria-hidden={!isActive}
+                    className={`absolute inset-0 w-full h-full transition-opacity duration-700 ease-out ${
+                      isActive ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
+                    }`}
+                  >
+                    <img
+                      src={photo.src}
+                      alt={photo.alt}
+                      loading="eager"
+                      decoding="async"
+                      className="w-full h-full object-cover object-[50%_25%] block"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0D1A2B]/90 via-[#0D1A2B]/45 to-transparent"
+                    />
+                    <div className="absolute inset-x-0 bottom-0 p-4 sm:p-6 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                      <div>
+                        <p className="font-mono text-[11px] uppercase tracking-wider text-accent-light">
+                          {photo.tag}
+                        </p>
+                        <p className="mt-0.5 font-display text-lg sm:text-xl font-semibold text-white">
+                          {photo.caption}
+                        </p>
+                      </div>
+                    </div>
                   </div>
+                );
+              })}
+            </div>
 
-                  <p className="mt-4 text-xs font-medium text-ink-muted">{outcome.sector}</p>
+            {/* Slide Indicator Bars */}
+            <div className="mt-3 flex items-center justify-center gap-2" role="tablist" aria-label="Choose a photo slide">
+              {GALLERY_PHOTOS.map((photo, idx) => {
+                const isActive = idx === activeSlide;
+                return (
+                  <button
+                    key={photo.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    aria-label={`View slide ${idx + 1}: ${photo.caption}`}
+                    onClick={() => setActiveSlide(idx)}
+                    className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                      isActive ? 'w-8 bg-accent' : 'w-2.5 bg-border hover:bg-navy/40'
+                    }`}
+                  />
+                );
+              })}
+            </div>
+          </div>
+        </div>
 
-                  <blockquote className="mt-3 text-sm sm:text-base text-ink leading-relaxed">
-                    &ldquo;{outcome.quote}&rdquo;
-                  </blockquote>
-                </div>
+        {/* Customized ISO Certification Cost Estimate & Cost Factors in India */}
+        <div className="mt-16 pt-14 border-t border-border grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+          {/* Left: Customized Cost Estimate Panel */}
+          <div className="lg:col-span-5 relative overflow-hidden rounded-2xl bg-navy text-white p-7 sm:p-9 flex flex-col justify-between shadow-sm">
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-accent via-accent-light to-primary"
+            />
+            <div>
+              <div className="flex items-center gap-3 mb-3">
+                <span aria-hidden="true" className="h-px w-6 bg-accent" />
+                <p className="text-xs font-semibold tracking-wider text-accent-light">
+                  Transparent Pricing
+                </p>
+              </div>
+              <h3 className="text-2xl sm:text-[1.75rem] font-semibold tracking-tight text-white leading-[1.2]">
+                Get a Customized ISO Certification Cost Estimate
+              </h3>
 
-                <figcaption className="mt-6 pt-4 border-t border-border/60 text-sm">
-                  <span className="font-semibold text-navy">{outcome.author}</span>
-                  <span aria-hidden="true" className="mx-2 text-accent">
-                    &middot;
+              <p className="mt-5 text-sm sm:text-[0.9375rem] text-white/85 leading-relaxed">
+                Share your project requirements with us, including your organization size, number
+                of employees, teams, locations, and scope of services. Our experts will provide a
+                detailed written cost estimate tailored to your business needs.
+              </p>
+
+              <p className="mt-4 text-sm sm:text-[0.9375rem] text-white/80 leading-relaxed">
+                From the initial gap assessment and documentation to certification support and
+                annual maintenance, ENKON guides you through every stage with transparent pricing,
+                clear deliverables, and no hidden surprises.
+              </p>
+            </div>
+
+            <div className="mt-8 pt-6 border-t border-white/15">
+              <a
+                href="#contact"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-[#111C14] bg-accent hover:bg-accent-light rounded-lg transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-light"
+              >
+                <span>Request Written Cost Estimate</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+
+          {/* Right: Factors Affecting ISO Certification Costs in India */}
+          <div className="lg:col-span-7 card-editorial relative overflow-hidden rounded-2xl bg-surface border border-border p-7 sm:p-9 flex flex-col justify-between">
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-primary via-accent to-navy opacity-85"
+            />
+            <div>
+              <div className="flex items-center gap-3 mb-3">
+                <span aria-hidden="true" className="h-px w-6 bg-accent" />
+                <p className="text-xs font-semibold tracking-wider text-primary">
+                  Cost Breakdown Guide
+                </p>
+              </div>
+              <h3 className="text-2xl sm:text-[1.75rem] font-semibold tracking-tight text-navy leading-[1.2]">
+                Factors Affecting ISO Certification Costs in India
+              </h3>
+              <p className="mt-3 text-sm sm:text-base text-ink-muted leading-relaxed">
+                The cost of ISO certification depends on several factors, including:
+              </p>
+
+              <ol className="mt-6 divide-y divide-border/80 border-t border-border/80">
+                <li className="py-5 flex items-start gap-4">
+                  <span className="font-mono text-xs font-semibold text-accent pt-1 shrink-0 tabular-nums">
+                    01.
                   </span>
-                  <span className="text-ink-muted">
-                    {outcome.role}, {outcome.organisation}
+                  <div>
+                    <h4 className="text-base sm:text-lg font-semibold text-navy">
+                      Organization Size
+                    </h4>
+                    <p className="mt-1.5 text-sm text-ink-muted leading-relaxed">
+                      The size of the organization, number of employees, operational locations, and
+                      complexity of business activities.
+                    </p>
+                  </div>
+                </li>
+
+                <li className="py-5 flex items-start gap-4">
+                  <span className="font-mono text-xs font-semibold text-accent pt-1 shrink-0 tabular-nums">
+                    02.
                   </span>
-                </figcaption>
-              </motion.figure>
-            ))}
+                  <div>
+                    <h4 className="text-base sm:text-lg font-semibold text-navy">
+                      Industry Risk Factors
+                    </h4>
+                    <p className="mt-1.5 text-sm text-ink-muted leading-relaxed">
+                      High-risk industries such as healthcare, food processing, and manufacturing may
+                      require additional audit time, detailed documentation, and compliance
+                      assessments.
+                    </p>
+                  </div>
+                </li>
+
+                <li className="pt-5 flex items-start gap-4">
+                  <span className="font-mono text-xs font-semibold text-accent pt-1 shrink-0 tabular-nums">
+                    03.
+                  </span>
+                  <div>
+                    <h4 className="text-base sm:text-lg font-semibold text-navy">
+                      Certification Type
+                    </h4>
+                    <p className="mt-1.5 text-sm text-ink-muted leading-relaxed">
+                      Costs vary depending on whether an organization requires certification for a
+                      single ISO standard or an integrated management system covering multiple
+                      standards.
+                    </p>
+                  </div>
+                </li>
+              </ol>
+            </div>
           </div>
         </div>
       </div>

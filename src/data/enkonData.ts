@@ -40,8 +40,82 @@ export const ENKON_IMAGES = {
   about: '/assets/aistudio/IMG_7924_a0474440.jpg',
   process: '/src/assets/images/process_audit_workshop_1796376998424.jpg',
   processVideo: '/assets/aistudio/enkon_audit_briefing_muted.mp4',
- contact: '/assets/aistudio/1740467333070.jpg',
+  contact: '/assets/aistudio/1740467333070.jpg',
 } as const;
+
+export interface GalleryPhoto {
+  id: string;
+  src: string;
+  alt: string;
+  caption: string;
+  tag: string;
+}
+
+export const GALLERY_PHOTOS: GalleryPhoto[] = [
+  {
+    id: 'plant-compliance-briefing',
+    src: '/assets/aistudio/WhatsApp_Image_2025-05-08_at_1.37.50_PM_3c98b531.jpeg',
+    alt: 'Rohan T. Consultant conducting an on-site ISO compliance and operations briefing with a plant management team',
+    caption: 'On-Site Operations & ISO Compliance Briefing',
+    tag: 'Plant Advisory',
+  },
+  {
+    id: 'whiteboard-process-mapping',
+    src: '/assets/aistudio/IMG-20250131-WA0016_1b55f49b.jpg',
+    alt: 'Rohan T. Consultant leading a whiteboard ISO process mapping and documentation workshop with corporate staff',
+    caption: 'Whiteboard Process Mapping & System Design',
+    tag: 'ISO Workshop',
+  },
+  {
+    id: 'cross-functional-audit-review',
+    src: '/assets/aistudio/IMG-20250131-WA0021_4cfdeffd.jpg',
+    alt: 'Cross-functional corporate team seated around a conference table during an Enkon ISO audit readiness session',
+    caption: 'Cross-Functional Audit Readiness Session',
+    tag: 'Internal Audit',
+  },
+  {
+    id: 'client-leadership-group',
+    src: '/assets/aistudio/IMG-20250131-WA0024_e0fca069.jpg',
+    alt: 'Rohan T. Consultant with client department heads and team members following an ISO training workshop',
+    caption: 'Client Leadership & Department Heads Team',
+    tag: 'Team Certification',
+  },
+  {
+    id: 'executive-mrm-presentation',
+    src: '/assets/aistudio/IMG-20241223-WA0016_f7957a59.jpg',
+    alt: 'Rohan T. Consultant delivering an executive ISO management review and business coaching presentation',
+    caption: 'Executive Management Review & Business Coaching',
+    tag: 'Leadership Coaching',
+  },
+  {
+    id: 'boardroom-briefing',
+    src: '/assets/aistudio/1740380638633_86451db1.jpg',
+    alt: 'Rohan T. Consultant leading an executive ISO boardroom briefing with a corporate leadership team',
+    caption: 'Executive ISO Briefing & Leadership Alignment',
+    tag: 'Corporate Training',
+  },
+  {
+    id: 'client-team-group',
+    src: '/assets/aistudio/1740467333070.jpg',
+    alt: 'Rohan T. Consultant with a client organisation team after an on-site ISO readiness session',
+    caption: 'On-Site Client Team Audit Readiness Session',
+    tag: 'Client Engagement',
+  },
+  {
+    id: 'boardroom-workshop',
+    src: '/assets/aistudio/1740380638720_d33b703c.jpg',
+    alt: 'Interactive ISO management systems workshop conducted by Enkon Consultancy Services',
+    caption: 'Interactive ISO Management Systems Workshop',
+    tag: 'ISO Consultancy',
+  },
+  {
+    id: 'one-on-one-review',
+    src: '/assets/aistudio/IMG_7924_a0474440.jpg',
+    alt: 'One-on-one ISO documentation and compliance review led by Rohan T. Consultant',
+    caption: 'One-on-One Documentation & Gap Closure Review',
+    tag: 'Lead Audit Support',
+  },
+];
 
 export const ENKON_CONTACT = {
   consultantName: 'Rohan T. Consultant',
@@ -284,12 +358,23 @@ export const INDUSTRIES_SERVED = [
   'Corporate & Financial Services',
 ] as const;
 
+export type ServiceCategoryEntry =
+  | string
+  | {
+      name: string;
+      description: string;
+    };
+
 export interface ServiceCategoryGroup {
   id: string;
   number: string;
   title: string;
   subtitle: string;
-  items: string[];
+  image?: {
+    src: string;
+    alt: string;
+  };
+  items: ServiceCategoryEntry[];
 }
 
 export const SERVICE_CATEGORIES: ServiceCategoryGroup[] = [
@@ -302,10 +387,7 @@ export const SERVICE_CATEGORIES: ServiceCategoryGroup[] = [
       'ISO 9001 Quality Management',
       'ISO 14001 Environmental',
       'ISO 45001 Health & Safety',
-      'ISO 22000 Food Safety',
       'ISO/IEC 27001 Information Security',
-      'HACCP Food Safety',
-      'Six Sigma Certification',
     ],
   },
   {
@@ -314,31 +396,121 @@ export const SERVICE_CATEGORIES: ServiceCategoryGroup[] = [
     title: 'Product & Regulatory Certification',
     subtitle: 'National & international product compliance and markings',
     items: [
-      'ATEX Certification',
-      'BIS CRS Registration',
-      'CE / UL Marking',
-      'ISI Mark Certification',
-      'ROHS Product Certification',
-    ],
-  },
-  {
-    id: 'food-pharma-healthcare',
-    number: '03.',
-    title: 'Food, Pharma & Healthcare',
-    subtitle: 'Statutory licensing & specialised compliance certifications',
-    items: [
-      'CDSCO Medical Device Import License',
-      'Drug License',
-      'FSSAI License',
-      'HALAL Certification',
-      'KOSHER Certification',
+      {
+        name: 'US FDA Compliance',
+        description: 'Applicable US regulated product requirements.',
+      },
+      {
+        name: 'G-Mark',
+        description: 'Gulf conformity marking for applicable products.',
+      },
+      {
+        name: 'CE Marking',
+        description:
+          'Confirms that products meet applicable European safety, health and environmental requirements.',
+      },
+      {
+        name: 'RoHS Compliance',
+        description:
+          'Ensures electrical and electronic products comply with restrictions on hazardous substances.',
+      },
+      {
+        name: 'ATEX Certification',
+        description:
+          'Ensures equipment meets safety requirements for use in potentially explosive atmospheres.',
+      },
+      {
+        name: 'FCC Certification',
+        description:
+          'Confirms electronic devices comply with applicable US radio-frequency and electromagnetic emission requirements.',
+      },
+      {
+        name: 'GOST-R Certification',
+        description:
+          'Russian conformity certification for products meeting applicable national standards and requirements.',
+      },
+      {
+        name: 'BIS / ISI Certification',
+        description:
+          'Demonstrates that products comply with applicable Indian Standards and quality requirements.',
+      },
+      {
+        name: 'BIS CRS Registration',
+        description:
+          'Mandatory registration for notified electronic and IT products sold in India.',
+      },
+      {
+        name: 'WPC ETA Approval',
+        description:
+          'Approval for applicable wireless devices operating in India, including Wi-Fi and Bluetooth products.',
+      },
+      {
+        name: 'Kosher Certification',
+        description: 'Confirms food products comply with Jewish dietary requirements.',
+      },
+      {
+        name: 'Halal Certification',
+        description:
+          'Confirms products comply with applicable Islamic dietary requirements.',
+      },
+      {
+        name: 'HACCP Certification',
+        description:
+          'Ensures systematic identification and control of food safety hazards.',
+      },
+      {
+        name: 'WHO GMP Certification',
+        description:
+          'Ensures manufacturing processes follow applicable quality, hygiene and safety practices.',
+      },
+      {
+        name: 'BIFMA Certification',
+        description:
+          'Demonstrates furniture compliance with applicable safety, durability and performance standards.',
+      },
+      {
+        name: 'BEE Star Label',
+        description: 'Energy efficiency labelling.',
+      },
+      {
+        name: 'Ecomark',
+        description: 'Environmental-friendly product labelling.',
+      },
+      {
+        name: 'CDSCO Registration',
+        description: 'Medical devices, cosmetics and regulated products.',
+      },
+      {
+        name: 'EPR Registration',
+        description: 'Extended Producer Responsibility compliance.',
+      },
+      {
+        name: 'PESO Approval',
+        description: 'Petroleum, explosives and pressure equipment approvals.',
+      },
+      {
+        name: 'CCOE Approval',
+        description: 'Applicable petroleum and explosives safety approvals.',
+      },
+      {
+        name: 'FSSAI',
+        description: 'Food product licensing and compliance.',
+      },
+      {
+        name: 'OEKO-TEX Standard 100',
+        description: 'Textile product safety.',
+      },
     ],
   },
   {
     id: 'trademark-filing',
-    number: '04.',
+    number: '03.',
     title: 'Trademark Application Filing',
     subtitle: 'Complete end-to-end brand protection with transparent pricing',
+    image: {
+      src: '/assets/aistudio/image_fbdf4028.png',
+      alt: 'Trademark Symbols — TM Trademark, Registered Trademark (R), and Copyright (C)',
+    },
     items: [
       'Expert TM Search Report',
       'Free Class Search',
@@ -358,20 +530,30 @@ export const CONSULTATION_STANDARDS = [
   'ISO 9001 Quality Management',
   'ISO 14001 Environmental',
   'ISO 45001 Health & Safety',
-  'ISO 22000 Food Safety',
   'ISO/IEC 27001 Information Security',
-  'HACCP Food Safety',
-  'Six Sigma Certification',
+  'US FDA Compliance',
+  'G-Mark',
+  'CE Marking',
+  'RoHS Compliance',
   'ATEX Certification',
+  'FCC Certification',
+  'GOST-R Certification',
+  'BIS / ISI Certification',
   'BIS CRS Registration',
-  'CE / UL Marking',
-  'ISI Mark Certification',
-  'ROHS Product Certification',
-  'CDSCO Medical Device Import License',
-  'Drug License',
-  'FSSAI License',
-  'HALAL Certification',
-  'KOSHER Certification',
+  'WPC ETA Approval',
+  'Kosher Certification',
+  'Halal Certification',
+  'HACCP Certification',
+  'WHO GMP Certification',
+  'BIFMA Certification',
+  'BEE Star Label',
+  'Ecomark',
+  'CDSCO Registration',
+  'EPR Registration',
+  'PESO Approval',
+  'CCOE Approval',
+  'FSSAI',
+  'OEKO-TEX Standard 100',
   'Trademark Application Filing',
   'Integrated Management System (Multi-Standard)',
   'Corporate Training & Business Coaching',
