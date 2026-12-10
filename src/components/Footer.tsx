@@ -28,8 +28,10 @@ export function Footer({ onNavigate }: FooterProps) {
               <EnkonLogo variant="light" />
             </a>
             <p className="mt-4 text-sm text-[#CFD8E2] leading-relaxed max-w-sm">
-              Enkon Consultancy Services — practical ISO certification, internal &amp; lead
-              auditing, corporate training, and business coaching tailored to your operations.
+              ENKON is a leading Business Management Consultant in India, offering high-quality
+              services to over 800+ organizations for 10+ years. We specialize in consultancy,
+              documentation, certification, performance improvement, and business promotion, with
+              a focus on client growth and sustainability.
             </p>
             <p className="mt-4 text-xs font-medium text-accent-light">
               Consultancy &middot; Training &middot; Certification

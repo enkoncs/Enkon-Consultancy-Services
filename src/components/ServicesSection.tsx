@@ -43,7 +43,7 @@ export function ServicesSection({ onSelectStandard }: ServicesSectionProps) {
             </p>
           </div>
           <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-navy text-balance leading-[1.15]">
-            Consultancy &amp; certification of all ISO national &amp; international standards.
+            Consultancy + Certification of all Standards
           </h2>
           <p className="mt-4 text-base sm:text-lg font-bold text-navy leading-relaxed">
             Product Certification | Regulatory Approvals | Testing &amp; Compliance | Documentation

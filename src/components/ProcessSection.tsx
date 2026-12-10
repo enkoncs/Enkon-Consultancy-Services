@@ -79,9 +79,9 @@ export function ProcessSection({ onApplyEstimate }: ProcessSectionProps) {
                     type="button"
                     onClick={() => setActiveStepIndex(index)}
                     aria-expanded={isActive}
-                    className="w-full text-left px-6 py-5 flex items-center justify-between gap-4 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded-2xl"
+                    className="w-full text-left px-6 py-5 flex items-start justify-between gap-4 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded-2xl"
                   >
-                    <div className="flex items-baseline gap-4 min-w-0">
+                    <span className="flex items-baseline gap-3.5 min-w-0">
                       <span
                         className={`font-mono text-sm font-semibold tabular-nums shrink-0 ${
                           isActive ? 'text-accent' : 'text-primary'
@@ -89,22 +89,23 @@ export function ProcessSection({ onApplyEstimate }: ProcessSectionProps) {
                       >
                         {item.step}.
                       </span>
-                      <span className="font-display text-lg sm:text-xl font-semibold text-navy">
-                        {item.title}
+                      <span className="block min-w-0">
+                        <span className="block font-display text-lg sm:text-xl font-semibold text-navy leading-snug">
+                          {item.title}
+                        </span>
+                        <span className="mt-1.5 block text-sm sm:text-base font-normal text-ink-muted leading-relaxed">
+                          {item.summary}
+                        </span>
                       </span>
-                    </div>
-                    <span className="font-mono text-xs text-ink-muted tabular-nums whitespace-nowrap shrink-0">
+                    </span>
+                    <span className="font-mono text-xs text-ink-muted tabular-nums whitespace-nowrap shrink-0 pt-1">
                       {item.duration}
                     </span>
                   </button>
 
                   {isActive && (
-                    <div className="px-6 pb-6 pt-1 border-t border-border/75">
-                      <p className="mt-3 text-sm sm:text-base text-ink-muted leading-relaxed">
-                        {item.summary}
-                      </p>
-
-                      <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-border/60">
+                    <div className="px-6 pb-6 pt-4 border-t border-border/75">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                           <p className="text-xs font-semibold text-navy mb-2">
                             Stage Deliverables

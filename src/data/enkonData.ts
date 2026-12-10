@@ -261,11 +261,11 @@ export const SERVICES: ServiceItem[] = [
 
 export const PROCESS_STEPS: ProcessStep[] = [
   {
-    step: '01',
-    title: 'Scope Review & Gap Analysis',
+    step: '1',
+    title: 'Initial Gap Analysis',
     duration: 'Week 1',
     summary:
-      'We inspect your existing operations, customer requirements, and statutory obligations to define the exact certification scope and identify every clause gap.',
+      'Evaluate your current processes, identify compliance gaps and assess certification requirements.',
     deliverables: [
       'Written Gap Assessment Report with priority action plan',
       'Confirmed certification scope and realistic week-by-week schedule',
@@ -273,52 +273,52 @@ export const PROCESS_STEPS: ProcessStep[] = [
     clientRole: '2–3 hours of leadership & department walkthroughs',
   },
   {
-    step: '02',
-    title: 'Lean Documentation & System Design',
+    step: '2',
+    title: 'Documentation & Planning',
     duration: 'Weeks 2–4',
     summary:
-      'Instead of handing over generic binders nobody reads, we build concise SOPs, forms, and registers aligned with the exact language and tools your staff already use.',
+      'Develop the required policies, procedures, manuals and implementation roadmap.',
     deliverables: [
-      'Tailored Quality / EHS / ISMS Manual, policies, and objectives',
-      'Clean operational templates, risk registers, and process flowcharts',
+      'Tailored management system manuals, policies, and procedures',
+      'Clean operational templates, risk registers, and implementation roadmap',
     ],
     clientRole: 'Review and approve department procedures with process owners',
   },
   {
-    step: '03',
-    title: 'Implementation & Team Training',
+    step: '3',
+    title: 'Implementation & Training',
     duration: 'Weeks 4–7',
     summary:
-      'We coach department heads and supervisors through daily record keeping, awareness sessions, and practical process controls so the system works without friction.',
+      'Implement the required standards, train employees and establish compliance practices.',
     deliverables: [
-      'ISO awareness and clause-specific training sessions for staff',
-      'Live rollout checks across production, sales, HR, and procurement',
+      'Standard awareness and clause-specific employee training sessions',
+      'Live rollout checks and compliance practice verification across departments',
     ],
     clientRole: 'Maintain live operational records across departments',
   },
   {
-    step: '04',
-    title: 'Internal Audit & Management Review',
-    duration: 'Weeks 7–8',
+    step: '4',
+    title: 'Internal Audit & Certification Audit',
+    duration: 'Weeks 7–9',
     summary:
-      'Before an accredited registrar ever arrives, we run a rigorous mock internal audit, verify root-cause closure of findings, and chair your formal Management Review Meeting.',
+      'Conduct internal assessments, address non-conformities and coordinate the external certification audit.',
     deliverables: [
-      'Complete Internal Audit Report & Non-Conformity closure evidence',
-      'Signed Management Review Meeting (MRM) minutes & KPI dashboard',
+      'Internal Audit Report, root-cause non-conformity closure, and MRM minutes',
+      'External certification body coordination and Stage 1 / Stage 2 audit support',
     ],
-    clientRole: 'Close identified gaps and attend leadership review meeting',
+    clientRole: 'Close identified non-conformities and host the external certification audit',
   },
   {
-    step: '05',
-    title: 'Stage 1 & Stage 2 Certification Support',
-    duration: 'Weeks 8–10',
+    step: '5',
+    title: 'Certification & Continued Compliance',
+    duration: 'Ongoing',
     summary:
-      'We coordinate with your chosen accredited certification body, prepare your team for auditor interviews, and remain on hand until your ISO certificate is formally issued.',
+      'Support certificate issuance, verification and ongoing surveillance audit readiness.',
     deliverables: [
-      'Certification body coordination and audit-day readiness briefing',
-      'Immediate support on any audit observations through certificate issuance',
+      'Certificate issuance verification and official documentation handover',
+      'Ongoing compliance support and annual surveillance audit readiness',
     ],
-    clientRole: 'Host Stage 1 documentation review and Stage 2 on-site audit',
+    clientRole: 'Sustain operational records and participate in annual surveillance reviews',
   },
 ];
 
