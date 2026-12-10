@@ -10,16 +10,10 @@ export function AboutSection() {
 
   useEffect(() => {
     if (isPaused || slideCount <= 1) return;
-    if (
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
-      return;
-    }
 
     const timer = window.setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % slideCount);
-    }, 4000);
+    }, 3000);
 
     return () => window.clearInterval(timer);
   }, [isPaused, slideCount]);
@@ -110,7 +104,7 @@ export function AboutSection() {
                   <div
                     key={photo.id}
                     aria-hidden={!isActive}
-                    className={`absolute inset-0 w-full h-full transition-opacity duration-700 ease-out ${
+                    className={`absolute inset-0 w-full h-full transition-opacity duration-700 ease-out motion-reduce:transition-none ${
                       isActive ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
                     }`}
                   >
