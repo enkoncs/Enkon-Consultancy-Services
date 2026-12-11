@@ -8,7 +8,7 @@ import { ProcessSection } from './components/ProcessSection';
 import { ServicesSection } from './components/ServicesSection';
 import { CONSULTATION_STANDARDS } from './data/enkonData';
 
-const SECTION_IDS = ['hero', 'services', 'process', 'about', 'contact'] as const;
+const SECTION_IDS = ['hero', 'services', 'about', 'process', 'contact'] as const;
 
 export default function App() {
   const [activeSection, setActiveSection] = useState<string>('hero');
@@ -81,8 +81,8 @@ export default function App() {
           onExploreServices={() => scrollToSection('services')}
         />
         <ServicesSection onSelectStandard={handleSelectStandard} />
-        <ProcessSection onApplyEstimate={handleApplyEstimate} />
         <AboutSection />
+        <ProcessSection onApplyEstimate={handleApplyEstimate} />
         <ContactSection
           preselectedStandard={selectedStandard}
           preselectedTeamSize={selectedTeamSize}

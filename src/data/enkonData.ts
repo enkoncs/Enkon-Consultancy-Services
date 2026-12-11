@@ -49,6 +49,7 @@ export interface GalleryPhoto {
   alt: string;
   caption: string;
   tag: string;
+  objectPosition?: string;
 }
 
 export const GALLERY_PHOTOS: GalleryPhoto[] = [
@@ -114,6 +115,70 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     alt: 'One-on-one ISO documentation and compliance review led by Rohan T. Consultant',
     caption: 'One-on-One Documentation & Gap Closure Review',
     tag: 'Lead Audit Support',
+  },
+  {
+    id: 'enterprise-office-team',
+    src: '/assets/aistudio/1740467425754_7d6667e7.jpg',
+    alt: 'Rohan T. Consultant with a large corporate office team following an ISO readiness and compliance session',
+    caption: 'Corporate Team ISO Readiness & Alignment',
+    tag: 'Enterprise Team',
+    objectPosition: 'object-[50%_55%]',
+  },
+  {
+    id: 'client-operations-group',
+    src: '/assets/aistudio/IMG-20250131-WA0015_e233f4c7.jpg',
+    alt: 'Rohan T. Consultant posing with a corporate operations and quality management client team',
+    caption: 'Client Operations & Quality Team',
+    tag: 'Team Advisory',
+    objectPosition: 'object-[50%_28%]',
+  },
+  {
+    id: 'warehouse-safety-inspection',
+    src: '/assets/aistudio/IMG-20241223-WA0053_0881589b.jpg',
+    alt: 'Rohan T. Consultant with warehouse safety supervisors during an ISO 45001 industrial storage inspection',
+    caption: 'Warehouse Safety & ISO 45001 Site Inspection',
+    tag: 'Warehouse EHS',
+    objectPosition: 'object-[50%_32%]',
+  },
+  {
+    id: 'plant-quality-compliance-team',
+    src: '/assets/aistudio/IMG-20241223-WA0073_3f975e9f.jpg',
+    alt: 'Rohan T. Consultant with uniformed industrial staff after a facility-wide ISO certification readiness session',
+    caption: 'Plant Staff & Quality Compliance Team',
+    tag: 'Site Certification',
+    objectPosition: 'object-[50%_45%]',
+  },
+  {
+    id: 'fmcg-product-compliance-review',
+    src: '/assets/aistudio/IMG_20241224_162518_769a32f0.jpg',
+    alt: 'Rohan T. Consultant leading a boardroom product compliance and documentation review for a consumer goods manufacturer',
+    caption: 'FMCG & Product Compliance Boardroom Review',
+    tag: 'Product Compliance',
+    objectPosition: 'object-center',
+  },
+  {
+    id: 'rd-quality-laboratory-audit',
+    src: '/assets/aistudio/IMG_20241224_161938_eda2f1fc.jpg',
+    alt: 'Rohan T. Consultant with R&D and personal care quality testing laboratory specialists during a GMP and ISO audit',
+    caption: 'R&D & Quality Testing Laboratory Audit',
+    tag: 'Lab & GMP Audit',
+    objectPosition: 'object-center',
+  },
+  {
+    id: 'logistics-operations-team',
+    src: '/assets/aistudio/IMG_20240508_160709_38f3f36c.jpg',
+    alt: 'Rohan T. Consultant with a corporate logistics and operations team after an ISO 9001 audit review',
+    caption: 'Logistics & Operations Management Team',
+    tag: 'ISO 9001 Team',
+    objectPosition: 'object-[50%_40%]',
+  },
+  {
+    id: 'cargo-logistics-presentation',
+    src: '/assets/aistudio/IMG_20240508_155247_99408505.jpg',
+    alt: 'Rohan T. Consultant delivering an ISO process alignment presentation for an air and sea cargo logistics leadership team',
+    caption: 'Air & Sea Cargo Logistics ISO Presentation',
+    tag: 'Logistics Advisory',
+    objectPosition: 'object-center',
   },
 ];
 

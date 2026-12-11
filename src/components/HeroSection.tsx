@@ -71,7 +71,7 @@ export function HeroSection({
 
             <p className="mt-4 text-base sm:text-lg leading-relaxed text-[#DCE4EB] max-w-2xl">
               ENKON is a leading Business Management Consultant in India, offering high-quality
-              services to over 800 organizations for 10 years. We specialize in consultancy,
+              services to over 800+ organizations for 10+ years. We specialize in consultancy,
               documentation, certification, performance improvement, and business promotion,
               with a focus on client growth and sustainability.
             </p>

@@ -13,7 +13,7 @@ export function AboutSection() {
 
     const timer = window.setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % slideCount);
-    }, 3000);
+    }, 1500);
 
     return () => window.clearInterval(timer);
   }, [isPaused, slideCount]);
@@ -27,7 +27,7 @@ export function AboutSection() {
   };
 
   return (
-    <section id="about" className="py-24 bg-background overflow-hidden">
+    <section id="about" className="py-24 bg-background border-t border-border overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Auto-Sliding Photo Gallery of On-Site Sessions */}
         <div>
@@ -104,7 +104,7 @@ export function AboutSection() {
                   <div
                     key={photo.id}
                     aria-hidden={!isActive}
-                    className={`absolute inset-0 w-full h-full transition-opacity duration-700 ease-out motion-reduce:transition-none ${
+                    className={`absolute inset-0 w-full h-full transition-opacity duration-500 ease-out motion-reduce:transition-none ${
                       isActive ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
                     }`}
                   >
@@ -113,7 +113,9 @@ export function AboutSection() {
                       alt={photo.alt}
                       loading="eager"
                       decoding="async"
-                      className="w-full h-full object-cover object-[50%_25%] block"
+                      className={`w-full h-full object-cover block ${
+                        photo.objectPosition ?? 'object-[50%_25%]'
+                      }`}
                     />
                     <div
                       aria-hidden="true"
@@ -135,7 +137,7 @@ export function AboutSection() {
             </div>
 
             {/* Slide Indicator Bars */}
-            <div className="mt-3 flex items-center justify-center gap-2" role="tablist" aria-label="Choose a photo slide">
+            <div className="mt-3 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2" role="tablist" aria-label="Choose a photo slide">
               {GALLERY_PHOTOS.map((photo, idx) => {
                 const isActive = idx === activeSlide;
                 return (
