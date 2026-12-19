@@ -190,6 +190,7 @@ export const ENKON_CONTACT = {
   whatsappHref: 'https://wa.me/919833218623',
   email: 'enkoncs@gmail.com',
   emailHref: 'mailto:enkoncs@gmail.com',
+  location: 'Mumbai',
 } as const;
 
 export const HERO_METRICS = [

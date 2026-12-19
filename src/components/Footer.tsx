@@ -105,6 +105,7 @@ export function Footer({ onNavigate }: FooterProps) {
                   {ENKON_CONTACT.email}
                 </a>
               </p>
+              <p>Location: {ENKON_CONTACT.location}</p>
             </div>
           </div>
         </div>

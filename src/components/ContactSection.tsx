@@ -1,4 +1,4 @@
-import { AlertCircle, CheckCircle2, Loader2, Mail, MessageSquare, Phone } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Loader2, Mail, MapPin, MessageSquare, Phone } from 'lucide-react';
 import { type FormEvent, useEffect, useState } from 'react';
 import {
   CONSULTATION_STANDARDS,
@@ -271,6 +271,18 @@ export function ContactSection({
                   </span>
                 </div>
               </a>
+
+              <div className="flex items-center gap-4 w-fit">
+                <span className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-icon-tile text-primary shrink-0">
+                  <MapPin className="w-5 h-5" aria-hidden="true" />
+                </span>
+                <div>
+                  <span className="block text-xs text-ink-muted">Location</span>
+                  <span className="block text-sm sm:text-base font-semibold text-navy">
+                    {ENKON_CONTACT.location}
+                  </span>
+                </div>
+              </div>
             </div>
 
             {/* Matted Client Team Photo Below Contact Info */}
