@@ -191,6 +191,8 @@ export const ENKON_CONTACT = {
   email: 'enkoncs@gmail.com',
   emailHref: 'mailto:enkoncs@gmail.com',
   location: 'Mumbai',
+  linkedinHref: 'https://www.linkedin.com/in/rohan-t-8ab11670/',
+  facebookHref: 'https://www.facebook.com/profile.php?id=100083637536354',
 } as const;
 
 export const HERO_METRICS = [
