@@ -121,6 +121,9 @@ export function ServicesSection({ onSelectStandard }: ServicesSectionProps) {
                       <img
                         src={category.image.src}
                         alt={category.image.alt}
+                        width={1200}
+                        height={678}
+                        loading="lazy"
                         decoding="async"
                         className="w-full h-auto block"
                       />

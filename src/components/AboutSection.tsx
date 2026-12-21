@@ -8,6 +8,12 @@ export function AboutSection() {
 
   const slideCount = GALLERY_PHOTOS.length;
 
+  const isSlideNearActive = (idx: number) => {
+    const forwardDist = (idx - activeSlide + slideCount) % slideCount;
+    const backwardDist = (activeSlide - idx + slideCount) % slideCount;
+    return forwardDist <= 2 || backwardDist === 1;
+  };
+
   useEffect(() => {
     if (isPaused || slideCount <= 1) return;
 
@@ -40,7 +46,7 @@ export function AboutSection() {
                 </p>
               </div>
               <h2 className="text-2xl sm:text-3xl font-semibold text-navy">
-                Measured audit results across manufacturing and logistics.
+                Client engagements &amp; ISO audit sessions across Mumbai and India.
               </h2>
             </div>
 
@@ -100,6 +106,7 @@ export function AboutSection() {
             <div className="relative overflow-hidden rounded-xl bg-navy w-full h-[300px] sm:h-[440px] lg:h-[520px]">
               {GALLERY_PHOTOS.map((photo, idx) => {
                 const isActive = idx === activeSlide;
+                const shouldPreload = isSlideNearActive(idx);
                 return (
                   <div
                     key={photo.id}
@@ -111,7 +118,7 @@ export function AboutSection() {
                     <img
                       src={photo.src}
                       alt={photo.alt}
-                      loading="eager"
+                      loading={shouldPreload ? 'eager' : 'lazy'}
                       decoding="async"
                       className={`w-full h-full object-cover block ${
                         photo.objectPosition ?? 'object-[50%_25%]'

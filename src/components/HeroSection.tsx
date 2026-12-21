@@ -23,6 +23,8 @@ export function HeroSection({
         <img
           src={ENKON_IMAGES.hero}
           alt="Rohan T. Consultant addressing a corporate leadership team across a conference room table during an ISO consultancy session"
+          width={1920}
+          height={885}
           referrerPolicy="no-referrer"
           fetchPriority="high"
           decoding="async"

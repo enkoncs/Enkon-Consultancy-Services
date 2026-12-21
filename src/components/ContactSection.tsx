@@ -291,8 +291,9 @@ export function ContactSection({
                 <img
                   src={ENKON_IMAGES.contact}
                   alt="Rohan T. Consultant with a client team following an on-site ISO consultancy and audit session"
-                  width={3480}
-                  height={2610}
+                  width={1600}
+                  height={1200}
+                  loading="lazy"
                   decoding="async"
                   className="w-full aspect-[4/3] object-cover object-center block"
                 />

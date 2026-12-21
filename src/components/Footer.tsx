@@ -40,9 +40,9 @@ export function Footer({ onNavigate }: FooterProps) {
 
           {/* Navigation Mirror */}
           <div className="lg:col-span-2">
-            <h3 className="font-sans text-xs font-semibold tracking-wider text-accent-light">
+            <h2 className="font-sans text-xs font-semibold tracking-wider text-accent-light">
               Navigation
-            </h3>
+            </h2>
             <ul className="mt-4 space-y-2.5 text-sm">
               {[
                 { id: 'hero', label: 'Home' },
@@ -69,9 +69,9 @@ export function Footer({ onNavigate }: FooterProps) {
 
           {/* Core ISO Standards */}
           <div className="lg:col-span-3">
-            <h3 className="font-sans text-xs font-semibold tracking-wider text-accent-light">
+            <h2 className="font-sans text-xs font-semibold tracking-wider text-accent-light">
               ISO Standards
-            </h3>
+            </h2>
             <ul className="mt-4 space-y-2.5 text-sm text-[#E2E8F0]">
               <li>ISO 9001 Quality Management</li>
               <li>ISO 14001 Environmental</li>
@@ -83,9 +83,9 @@ export function Footer({ onNavigate }: FooterProps) {
 
           {/* Direct Contact */}
           <div className="lg:col-span-3">
-            <h3 className="font-sans text-xs font-semibold tracking-wider text-accent-light">
+            <h2 className="font-sans text-xs font-semibold tracking-wider text-accent-light">
               Direct Contact
-            </h3>
+            </h2>
             <div className="mt-4 space-y-2.5 text-sm text-[#E2E8F0]">
               <p className="font-semibold text-white">{ENKON_CONTACT.consultantName}</p>
               <p className="text-xs text-[#C7D2DF]">{ENKON_CONTACT.consultantRole}</p>
