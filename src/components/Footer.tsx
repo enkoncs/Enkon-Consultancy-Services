@@ -38,48 +38,39 @@ export function Footer({ onNavigate }: FooterProps) {
             </p>
           </div>
 
-          {/* Navigation Mirror */}
-          <div className="lg:col-span-2">
+          {/* Google Maps Location */}
+          <div className="md:col-span-2 lg:col-span-5">
             <h2 className="font-sans text-xs font-semibold tracking-wider text-accent-light">
-              Navigation
+              Our Location
             </h2>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              {[
-                { id: 'hero', label: 'Home' },
-                { id: 'services', label: 'Services' },
-                { id: 'about', label: 'About' },
-                { id: 'process', label: 'Process' },
-                { id: 'blog', label: 'Blog' },
-                { id: 'contact', label: 'Contact' },
-              ].map((link) => (
-                <li key={link.id}>
-                  <a
-                    href={`#${link.id}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handleNavClick(link.id);
-                    }}
-                    className="text-[#E2E8F0] hover:text-accent-light transition-colors"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Core ISO Standards */}
-          <div className="lg:col-span-3">
-            <h2 className="font-sans text-xs font-semibold tracking-wider text-accent-light">
-              ISO Standards
-            </h2>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#E2E8F0]">
-              <li>ISO 9001 Quality Management</li>
-              <li>ISO 14001 Environmental</li>
-              <li>ISO 45001 Health &amp; Safety</li>
-              <li>ISO/IEC 27001 Information Security</li>
-              <li>ISO 22000 &amp; HACCP Food Safety</li>
-            </ul>
+            <div className="mt-4 h-52 sm:h-56 w-full rounded-xl overflow-hidden border border-white/15 bg-white/5 shadow-sm">
+              <iframe
+                src={ENKON_CONTACT.mapsEmbedUrl}
+                title="ENKON Consultancy Services Location on Google Maps"
+                className="w-full h-full border-0"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+            </div>
+            <p className="mt-3 text-xs text-[#CFD8E2]">
+              <a
+                href={ENKON_CONTACT.mapsHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 hover:text-accent-light underline underline-offset-4 decoration-white/30 hover:decoration-accent-light transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-light rounded"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  className="w-3.5 h-3.5 fill-none stroke-current stroke-2 shrink-0"
+                  aria-hidden="true"
+                >
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                <span>Open ENKON Consultancy Services in Google Maps</span>
+              </a>
+            </p>
           </div>
 
           {/* Direct Contact */}

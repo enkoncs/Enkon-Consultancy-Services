@@ -194,6 +194,10 @@ export const ENKON_CONTACT = {
   location: 'Mumbai',
   linkedinHref: 'https://www.linkedin.com/in/rohan-t-8ab11670/',
   facebookHref: 'https://www.facebook.com/profile.php?id=100083637536354',
+  mapsHref:
+    'https://www.google.com/maps/place/ENKON+CONSULTANCY+SERVICES/@19.2414837,72.8579186,16z/data=!4m6!3m5!1s0x3be7b103aaaaaaab:0x3f0bd8ebd8fdf01c!8m2!3d19.2428613!4d72.861781!16s%2Fg%2F1tf801j6?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D',
+  mapsEmbedUrl:
+    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3766.96!2d72.861781!3d19.2428613!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7b103aaaaaaab%3A0x3f0bd8ebd8fdf01c!2sENKON%20CONSULTANCY%20SERVICES!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin',
 } as const;
 
 export const HERO_METRICS = [
