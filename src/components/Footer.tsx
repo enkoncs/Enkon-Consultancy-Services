@@ -47,8 +47,9 @@ export function Footer({ onNavigate }: FooterProps) {
               {[
                 { id: 'hero', label: 'Home' },
                 { id: 'services', label: 'Services' },
-                { id: 'process', label: 'Process' },
                 { id: 'about', label: 'About' },
+                { id: 'process', label: 'Process' },
+                { id: 'blog', label: 'Blog' },
                 { id: 'contact', label: 'Contact' },
               ].map((link) => (
                 <li key={link.id}>

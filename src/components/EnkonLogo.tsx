@@ -9,6 +9,22 @@ interface EnkonLogoProps {
 export function EnkonLogo({ variant = 'dark', className = '' }: EnkonLogoProps) {
   const [imgFailed, setImgFailed] = useState(false);
 
+  if (variant === 'dark' && !imgFailed) {
+    return (
+      <span className={`inline-flex items-center whitespace-nowrap shrink-0 ${className}`}>
+        <img
+          src={ENKON_IMAGES.headerLogo}
+          alt="Enkon Consultancy Services — Consultancy, Training, Certification"
+          width={851}
+          height={900}
+          decoding="async"
+          onError={() => setImgFailed(true)}
+          className="h-12 md:h-16 w-auto max-w-none object-contain mix-blend-multiply block"
+        />
+      </span>
+    );
+  }
+
   return (
     <span className={`inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 ${className}`}>
       {!imgFailed ? (

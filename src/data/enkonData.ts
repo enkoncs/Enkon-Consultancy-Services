@@ -36,6 +36,7 @@ export interface ClientOutcome {
 
 export const ENKON_IMAGES = {
   logo: '/assets/aistudio/WhatsApp_Image_2026-07-10_at_3.10.30_PM_860c01ed.jpeg',
+  headerLogo: '/assets/aistudio/WhatsApp_Image_2026-12-21_at_2.02.43_PM_5487a298.jpeg',
   hero: '/assets/aistudio/1740380638720_d33b703c.jpg',
   about: '/assets/aistudio/IMG_7924_a0474440.jpg',
   process: '/src/assets/images/process_audit_workshop_1796376998424.jpg',

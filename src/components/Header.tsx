@@ -23,8 +23,9 @@ function WhatsAppIcon({ className = 'w-4 h-4' }: { className?: string }) {
 
 const NAV_ITEMS = [
   { id: 'services', label: 'Services' },
-  { id: 'process', label: 'Process' },
   { id: 'about', label: 'About' },
+  { id: 'process', label: 'Process' },
+  { id: 'blog', label: 'Blog' },
   { id: 'contact', label: 'Contact' },
 ] as const;
 
@@ -48,10 +49,10 @@ export function Header({ activeSection, onNavigate }: HeaderProps) {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 border-b ${
+      className={`fixed top-0 left-0 right-0 z-50 bg-white transition-shadow duration-200 border-b ${
         scrolled
-          ? 'bg-background/95 backdrop-blur-md border-border shadow-sm'
-          : 'bg-background/90 backdrop-blur-md border-border/70'
+          ? 'border-border shadow-sm'
+          : 'border-border/70'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
