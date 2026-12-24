@@ -1,12 +1,80 @@
-import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
-import { useEffect, useState } from 'react';
-import { GALLERY_PHOTOS } from '../data/enkonData';
+import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { CERTIFICATION_POSTERS, GALLERY_PHOTOS } from '../data/enkonData';
 
 export function AboutSection() {
   const [activeSlide, setActiveSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [isMarqueePaused, setIsMarqueePaused] = useState(false);
+  const [activePosterIdx, setActivePosterIdx] = useState<number | null>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const firstSetRef = useRef<HTMLDivElement>(null);
+  const offsetRef = useRef(0);
 
   const slideCount = GALLERY_PHOTOS.length;
+  const posterCount = CERTIFICATION_POSTERS.length;
+
+  useEffect(() => {
+    if (isMarqueePaused || activePosterIdx !== null) return;
+
+    let rafId = 0;
+    let lastTime = performance.now();
+    const speedPxPerSec = 160;
+
+    const tick = (now: number) => {
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+
+      const track = trackRef.current;
+      const firstSet = firstSetRef.current;
+      if (track && firstSet) {
+        const loopWidth = firstSet.offsetWidth;
+        if (loopWidth > 0) {
+          offsetRef.current = (offsetRef.current + speedPxPerSec * dt) % loopWidth;
+          track.style.transform = `translate3d(-${offsetRef.current}px, 0, 0)`;
+        }
+      }
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [isMarqueePaused, activePosterIdx]);
+
+  const stepMarquee = (direction: -1 | 1) => {
+    const track = trackRef.current;
+    const firstSet = firstSetRef.current;
+    if (!track || !firstSet) return;
+    const loopWidth = firstSet.offsetWidth;
+    if (loopWidth <= 0) return;
+    const stepPx = 300;
+    offsetRef.current = (offsetRef.current + direction * stepPx + loopWidth) % loopWidth;
+    track.style.transform = `translate3d(-${offsetRef.current}px, 0, 0)`;
+  };
+
+  useEffect(() => {
+    if (activePosterIdx === null) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setActivePosterIdx(null);
+      } else if (e.key === 'ArrowRight') {
+        setActivePosterIdx((prev) => (prev === null ? null : (prev + 1) % posterCount));
+      } else if (e.key === 'ArrowLeft') {
+        setActivePosterIdx((prev) =>
+          prev === null ? null : (prev - 1 + posterCount) % posterCount,
+        );
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [activePosterIdx, posterCount]);
 
   const isSlideNearActive = (idx: number) => {
     const forwardDist = (idx - activeSlide + slideCount) % slideCount;
@@ -165,9 +233,10 @@ export function AboutSection() {
           </div>
         </div>
 
-        {/* Customized ISO Certification Cost Estimate & Cost Factors in India */}
-        <div className="mt-16 pt-14 border-t border-border grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-          {/* Left: Customized Cost Estimate Panel */}
+        {/* Customized ISO Certification Cost Estimate, Cost Factors & Certification Highlights */}
+        <div className="mt-16 pt-14 border-t border-border space-y-14">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+            {/* Left: Customized Cost Estimate Panel */}
           <div className="lg:col-span-5 relative overflow-hidden rounded-2xl bg-navy text-white p-7 sm:p-9 flex flex-col justify-between shadow-sm">
             <div
               aria-hidden="true"
@@ -278,8 +347,183 @@ export function AboutSection() {
               </ol>
             </div>
           </div>
+          </div>
+
+          {/* Horizontal Auto-Scrolling Certification Posters */}
+          <div>
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+              <div>
+                <div className="flex items-center gap-3 mb-2">
+                  <span aria-hidden="true" className="h-px w-6 bg-accent" />
+                  <p className="text-xs font-semibold tracking-wider text-primary">
+                    Global &amp; Indian Approvals
+                  </p>
+                </div>
+                <h3 className="text-2xl sm:text-[1.75rem] font-semibold tracking-tight text-navy leading-[1.2]">
+                  Product Certification &amp; Regulatory Guides
+                </h3>
+              </div>
+
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setIsMarqueePaused((prev) => !prev)}
+                  aria-label={isMarqueePaused ? 'Resume horizontal scroll' : 'Pause horizontal scroll'}
+                  title={isMarqueePaused ? 'Resume scroll' : 'Pause scroll'}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-border bg-surface text-xs font-semibold text-navy hover:border-accent hover:text-primary transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                >
+                  {isMarqueePaused ? (
+                    <>
+                      <Play className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Play</span>
+                    </>
+                  ) : (
+                    <>
+                      <Pause className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Pause</span>
+                    </>
+                  )}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => stepMarquee(-1)}
+                  aria-label="Scroll posters left"
+                  className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-border bg-surface text-navy hover:border-accent hover:text-primary transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                >
+                  <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => stepMarquee(1)}
+                  aria-label="Scroll posters right"
+                  className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-border bg-surface text-navy hover:border-accent hover:text-primary transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                >
+                  <ChevronRight className="w-4 h-4" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+
+            <div
+              className="relative overflow-hidden py-2"
+              role="region"
+              aria-label="Auto-scrolling certification posters"
+            >
+              {/* Soft edge fade masks */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 left-0 w-8 sm:w-14 bg-gradient-to-r from-background to-transparent z-10"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 right-0 w-8 sm:w-14 bg-gradient-to-l from-background to-transparent z-10"
+              />
+
+              <div
+                ref={trackRef}
+                className="flex w-max will-change-transform"
+              >
+                {[0, 1].map((dupIdx) => (
+                  <div
+                    key={dupIdx}
+                    ref={dupIdx === 0 ? firstSetRef : undefined}
+                    aria-hidden={dupIdx === 1}
+                    className="flex gap-5 pr-5 shrink-0"
+                  >
+                    {CERTIFICATION_POSTERS.map((poster, idx) => (
+                      <button
+                        key={`${dupIdx}-${poster.id}`}
+                        type="button"
+                        tabIndex={dupIdx === 1 ? -1 : 0}
+                        onClick={() => setActivePosterIdx(idx)}
+                        aria-label={`Enlarge ${poster.title}`}
+                        className="group w-[240px] sm:w-[280px] lg:w-[300px] shrink-0 rounded-2xl border border-border bg-surface p-2 shadow-sm hover:border-accent hover:shadow-md transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                      >
+                        <div className="overflow-hidden rounded-xl bg-white aspect-[507/540]">
+                          <img
+                            src={poster.src}
+                            alt={poster.alt}
+                            width={507}
+                            height={540}
+                            loading="eager"
+                            decoding="async"
+                            className="w-full h-full object-contain block group-hover:scale-[1.02] transition-transform duration-300"
+                          />
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
       </div>
+
+      {/* Poster Lightbox Modal */}
+      {activePosterIdx !== null && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-navy/90 backdrop-blur-sm p-4 sm:p-6"
+          role="dialog"
+          aria-modal="true"
+          aria-label={CERTIFICATION_POSTERS[activePosterIdx].title}
+          onClick={() => setActivePosterIdx(null)}
+        >
+          <div
+            className="relative w-full max-w-2xl flex flex-col items-center gap-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="w-full flex items-center justify-between gap-4 text-white">
+              <p className="text-sm sm:text-base font-semibold truncate">
+                {CERTIFICATION_POSTERS[activePosterIdx].title}
+              </p>
+              <button
+                type="button"
+                onClick={() => setActivePosterIdx(null)}
+                aria-label="Close poster preview"
+                className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-white/25 bg-white/10 text-white hover:bg-white/20 transition-colors cursor-pointer shrink-0"
+              >
+                <X className="w-5 h-5" aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="relative w-full flex items-center justify-center">
+              <button
+                type="button"
+                onClick={() =>
+                  setActivePosterIdx((prev) =>
+                    prev === null ? null : (prev - 1 + posterCount) % posterCount,
+                  )
+                }
+                aria-label="Previous poster"
+                className="absolute left-0 sm:-left-12 z-10 inline-flex items-center justify-center w-10 h-10 rounded-full border border-white/25 bg-navy/80 text-white hover:bg-accent hover:text-[#111C14] hover:border-accent transition-colors cursor-pointer"
+              >
+                <ChevronLeft className="w-5 h-5" aria-hidden="true" />
+              </button>
+
+              <img
+                src={CERTIFICATION_POSTERS[activePosterIdx].src}
+                alt={CERTIFICATION_POSTERS[activePosterIdx].alt}
+                className="max-h-[78vh] w-auto max-w-full rounded-xl bg-white shadow-2xl object-contain"
+              />
+
+              <button
+                type="button"
+                onClick={() =>
+                  setActivePosterIdx((prev) => (prev === null ? null : (prev + 1) % posterCount))
+                }
+                aria-label="Next poster"
+                className="absolute right-0 sm:-right-12 z-10 inline-flex items-center justify-center w-10 h-10 rounded-full border border-white/25 bg-navy/80 text-white hover:bg-accent hover:text-[#111C14] hover:border-accent transition-colors cursor-pointer"
+              >
+                <ChevronRight className="w-5 h-5" aria-hidden="true" />
+              </button>
+            </div>
+
+            <p className="font-mono text-xs text-white/75 tabular-nums">
+              {String(activePosterIdx + 1).padStart(2, '0')} / {String(posterCount).padStart(2, '0')}
+            </p>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

@@ -776,3 +776,61 @@ export const CONSULTATION_STANDARDS = [
   'Integrated Management System (Multi-Standard)',
   'Corporate Training & Business Coaching',
 ] as const;
+
+export interface CertificationPoster {
+  id: string;
+  src: string;
+  title: string;
+  alt: string;
+}
+
+export const CERTIFICATION_POSTERS: CertificationPoster[] = [
+  {
+    id: 'saso-iecee-recognition',
+    src: '/assets/aistudio/938250661_1154946133969960_1617304128773366789_n_3462a022.jpg',
+    title: 'SASO IECEE Recognition Certificate',
+    alt: 'ENKON Consultancy Services — SASO IECEE Recognition Certificate, CB-to-SABER step for Saudi Arabia',
+  },
+  {
+    id: 'reach-compliance',
+    src: '/assets/aistudio/981973223_1154944457303461_4411009395915976525_n_97c2b1d9.jpg',
+    title: 'REACH Compliance (EU)',
+    alt: 'ENKON Consultancy Services — REACH Compliance EU chemical obligations, ECHA registration and Only Representative support',
+  },
+  {
+    id: 'bee-star-rating',
+    src: '/assets/aistudio/938812976_1154948540636386_8793455399795577312_n_db89805a.jpg',
+    title: 'BEE Energy-Efficiency Rating',
+    alt: 'ENKON Consultancy Services — Bureau of Energy Efficiency (BEE) Star Label registration support for appliances in India',
+  },
+  {
+    id: 'cpsr-cosmetic-safety',
+    src: '/assets/aistudio/981236595_1154940450637195_6938456311098331498_n_26e244a7.jpg',
+    title: 'CPSR Cosmetic Safety Report',
+    alt: 'ENKON Consultancy Services — Cosmetic Product Safety Report (CPSR) for EU and UK market access and CPNP notification',
+  },
+  {
+    id: 'ce-marking-eu',
+    src: '/assets/aistudio/938250680_1154930640638176_7584975298959609290_n_22b3fb80.jpg',
+    title: 'CE Marking (EU Conformity)',
+    alt: 'ENKON Consultancy Services — CE Marking EU conformity assessment, technical file and Declaration of Conformity support',
+  },
+  {
+    id: 'g-mark-gcc',
+    src: '/assets/aistudio/938250597_1154905413974032_2320920673363394392_n_fe50b0f2.jpg',
+    title: 'G-Mark (GCC Conformity)',
+    alt: 'ENKON Consultancy Services — G-Mark Gulf Conformity certification for selling products across GCC markets',
+  },
+  {
+    id: 'sfda-registration',
+    src: '/assets/aistudio/980737356_1154890673975506_4644105189252824864_n_1fc541b6.jpg',
+    title: 'SFDA Registration',
+    alt: 'ENKON Consultancy Services — Saudi Food & Drug Authority (SFDA) registration for food and cosmetics on GHAD portal',
+  },
+  {
+    id: 'saso-saber-pcoc-scoc',
+    src: '/assets/aistudio/938528720_1154887040642536_461244156383905216_n_534f42c8.jpg',
+    title: 'SASO & SABER Certification',
+    alt: 'ENKON Consultancy Services — SASO and SABER Certification PCoC and SCoC support for exports to Saudi Arabia',
+  },
+];
