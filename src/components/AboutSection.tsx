@@ -7,12 +7,24 @@ export function AboutSection() {
   const [isPaused, setIsPaused] = useState(false);
   const [isMarqueePaused, setIsMarqueePaused] = useState(false);
   const [activePosterIdx, setActivePosterIdx] = useState<number | null>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const firstSetRef = useRef<HTMLDivElement>(null);
-  const offsetRef = useRef(0);
+  const track1Ref = useRef<HTMLDivElement>(null);
+  const firstSet1Ref = useRef<HTMLDivElement>(null);
+  const offset1Ref = useRef(0);
+  const track2Ref = useRef<HTMLDivElement>(null);
+  const firstSet2Ref = useRef<HTMLDivElement>(null);
+  const offset2Ref = useRef(0);
 
   const slideCount = GALLERY_PHOTOS.length;
   const posterCount = CERTIFICATION_POSTERS.length;
+  const rowSplitIndex = Math.ceil(posterCount / 2);
+  const row1Posters = CERTIFICATION_POSTERS.slice(0, rowSplitIndex).map((poster, i) => ({
+    poster,
+    globalIdx: i,
+  }));
+  const row2Posters = CERTIFICATION_POSTERS.slice(rowSplitIndex).map((poster, i) => ({
+    poster,
+    globalIdx: rowSplitIndex + i,
+  }));
 
   useEffect(() => {
     if (isMarqueePaused || activePosterIdx !== null) return;
@@ -25,15 +37,27 @@ export function AboutSection() {
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
 
-      const track = trackRef.current;
-      const firstSet = firstSetRef.current;
-      if (track && firstSet) {
-        const loopWidth = firstSet.offsetWidth;
-        if (loopWidth > 0) {
-          offsetRef.current = (offsetRef.current + speedPxPerSec * dt) % loopWidth;
-          track.style.transform = `translate3d(-${offsetRef.current}px, 0, 0)`;
+      const track1 = track1Ref.current;
+      const firstSet1 = firstSet1Ref.current;
+      if (track1 && firstSet1) {
+        const loopWidth1 = firstSet1.offsetWidth;
+        if (loopWidth1 > 0) {
+          offset1Ref.current = (offset1Ref.current + speedPxPerSec * dt) % loopWidth1;
+          track1.style.transform = `translate3d(-${offset1Ref.current}px, 0, 0)`;
         }
       }
+
+      const track2 = track2Ref.current;
+      const firstSet2 = firstSet2Ref.current;
+      if (track2 && firstSet2) {
+        const loopWidth2 = firstSet2.offsetWidth;
+        if (loopWidth2 > 0) {
+          offset2Ref.current =
+            (offset2Ref.current - speedPxPerSec * dt + loopWidth2) % loopWidth2;
+          track2.style.transform = `translate3d(-${offset2Ref.current}px, 0, 0)`;
+        }
+      }
+
       rafId = window.requestAnimationFrame(tick);
     };
 
@@ -42,14 +66,26 @@ export function AboutSection() {
   }, [isMarqueePaused, activePosterIdx]);
 
   const stepMarquee = (direction: -1 | 1) => {
-    const track = trackRef.current;
-    const firstSet = firstSetRef.current;
-    if (!track || !firstSet) return;
-    const loopWidth = firstSet.offsetWidth;
-    if (loopWidth <= 0) return;
-    const stepPx = 300;
-    offsetRef.current = (offsetRef.current + direction * stepPx + loopWidth) % loopWidth;
-    track.style.transform = `translate3d(-${offsetRef.current}px, 0, 0)`;
+    const stepPx = 280;
+    const track1 = track1Ref.current;
+    const firstSet1 = firstSet1Ref.current;
+    if (track1 && firstSet1) {
+      const loopWidth1 = firstSet1.offsetWidth;
+      if (loopWidth1 > 0) {
+        offset1Ref.current = (offset1Ref.current + direction * stepPx + loopWidth1) % loopWidth1;
+        track1.style.transform = `translate3d(-${offset1Ref.current}px, 0, 0)`;
+      }
+    }
+
+    const track2 = track2Ref.current;
+    const firstSet2 = firstSet2Ref.current;
+    if (track2 && firstSet2) {
+      const loopWidth2 = firstSet2.offsetWidth;
+      if (loopWidth2 > 0) {
+        offset2Ref.current = (offset2Ref.current + direction * stepPx + loopWidth2) % loopWidth2;
+        track2.style.transform = `translate3d(-${offset2Ref.current}px, 0, 0)`;
+      }
+    }
   };
 
   useEffect(() => {
@@ -404,9 +440,9 @@ export function AboutSection() {
             </div>
 
             <div
-              className="relative overflow-hidden py-2"
+              className="relative overflow-hidden py-2 space-y-5"
               role="region"
-              aria-label="Auto-scrolling certification posters"
+              aria-label="Auto-scrolling certification posters in two rows"
             >
               {/* Soft edge fade masks */}
               <div
@@ -418,42 +454,54 @@ export function AboutSection() {
                 className="pointer-events-none absolute inset-y-0 right-0 w-8 sm:w-14 bg-gradient-to-l from-background to-transparent z-10"
               />
 
-              <div
-                ref={trackRef}
-                className="flex w-max will-change-transform"
-              >
-                {[0, 1].map((dupIdx) => (
-                  <div
-                    key={dupIdx}
-                    ref={dupIdx === 0 ? firstSetRef : undefined}
-                    aria-hidden={dupIdx === 1}
-                    className="flex gap-5 pr-5 shrink-0"
-                  >
-                    {CERTIFICATION_POSTERS.map((poster, idx) => (
-                      <button
-                        key={`${dupIdx}-${poster.id}`}
-                        type="button"
-                        tabIndex={dupIdx === 1 ? -1 : 0}
-                        onClick={() => setActivePosterIdx(idx)}
-                        aria-label={`Enlarge ${poster.title}`}
-                        className="group w-[240px] sm:w-[280px] lg:w-[300px] shrink-0 rounded-2xl border border-border bg-surface p-2 shadow-sm hover:border-accent hover:shadow-md transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                      >
-                        <div className="overflow-hidden rounded-xl bg-white aspect-[507/540]">
-                          <img
-                            src={poster.src}
-                            alt={poster.alt}
-                            width={507}
-                            height={540}
-                            loading="eager"
-                            decoding="async"
-                            className="w-full h-full object-contain block group-hover:scale-[1.02] transition-transform duration-300"
-                          />
-                        </div>
-                      </button>
-                    ))}
-                  </div>
-                ))}
-              </div>
+              {[
+                {
+                  id: 'row-1',
+                  items: row1Posters,
+                  trackRef: track1Ref,
+                  firstSetRef: firstSet1Ref,
+                },
+                {
+                  id: 'row-2',
+                  items: row2Posters,
+                  trackRef: track2Ref,
+                  firstSetRef: firstSet2Ref,
+                },
+              ].map((row) => (
+                <div key={row.id} ref={row.trackRef} className="flex w-max will-change-transform">
+                  {[0, 1].map((dupIdx) => (
+                    <div
+                      key={dupIdx}
+                      ref={dupIdx === 0 ? row.firstSetRef : undefined}
+                      aria-hidden={dupIdx === 1}
+                      className="flex gap-4 sm:gap-5 pr-4 sm:pr-5 shrink-0"
+                    >
+                      {row.items.map(({ poster, globalIdx }) => (
+                        <button
+                          key={`${row.id}-${dupIdx}-${poster.id}`}
+                          type="button"
+                          tabIndex={dupIdx === 1 ? -1 : 0}
+                          onClick={() => setActivePosterIdx(globalIdx)}
+                          aria-label={`Enlarge ${poster.title}`}
+                          className="group w-[200px] sm:w-[240px] lg:w-[260px] shrink-0 rounded-2xl border border-border bg-surface p-2 shadow-sm hover:border-accent hover:shadow-md transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                        >
+                          <div className="overflow-hidden rounded-xl bg-white aspect-[507/540]">
+                            <img
+                              src={poster.src}
+                              alt={poster.alt}
+                              width={507}
+                              height={540}
+                              loading="eager"
+                              decoding="async"
+                              className="w-full h-full object-contain block group-hover:scale-[1.02] transition-transform duration-300"
+                            />
+                          </div>
+                        </button>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              ))}
             </div>
           </div>
         </div>
