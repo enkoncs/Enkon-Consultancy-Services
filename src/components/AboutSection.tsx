@@ -2,6 +2,84 @@ import { ChevronLeft, ChevronRight, Pause, Play, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { CERTIFICATION_POSTERS, GALLERY_PHOTOS } from '../data/enkonData';
 
+interface SessionVideo {
+  id: string;
+  src: string;
+  poster: string;
+  title: string;
+  description: string;
+  duration: string;
+}
+
+const LANDSCAPE_SESSION_VIDEOS: SessionVideo[] = [
+  {
+    id: 'audit-opening-briefing',
+    src: '/assets/aistudio/enkon_audit_briefing_muted.mp4',
+    poster: '/assets/aistudio/enkon_audit_briefing_poster.jpg',
+    title: 'On-Site ISO Audit Opening Briefing',
+    description:
+      'Rohan T. Consultant walking a client team through fire safety, evacuation readiness, and HIRA audit compliance.',
+    duration: '0:12',
+  },
+  {
+    id: 'boardroom-safety-briefing',
+    src: '/assets/aistudio/enkon_session_boardroom_20s_muted.mp4',
+    poster: '/assets/aistudio/enkon_session_boardroom_poster.jpg',
+    title: 'Boardroom Health & Safety Audit Briefing',
+    description:
+      'Full-team opening session reviewing workplace safety controls and ISO audit expectations around the boardroom table.',
+    duration: '0:20',
+  },
+  {
+    id: 'mock-drill-verification',
+    src: '/assets/aistudio/enkon_session_mock_drill_20s_muted.mp4',
+    poster: '/assets/aistudio/enkon_session_mock_drill_poster.jpg',
+    title: 'Safety Mock Drill & Document Verification',
+    description:
+      'Cross-functional client briefing covering mock drill records, verification checklists, and department readiness.',
+    duration: '0:20',
+  },
+  {
+    id: 'fire-hira-review',
+    src: '/assets/aistudio/enkon_session_fire_hira_20s_muted.mp4',
+    poster: '/assets/aistudio/enkon_session_fire_hira_poster.jpg',
+    title: 'Fire Safety, Evacuation & HIRA Review',
+    description:
+      'Focused walkthrough of fire safety documentation, evacuation routes, and hazard identification risk assessment.',
+    duration: '0:20',
+  },
+];
+
+const PORTRAIT_SESSION_VIDEOS: SessionVideo[] = [
+  {
+    id: 'schedule-documentation-briefing',
+    src: '/assets/aistudio/enkon_session_schedule_20s_muted.mp4',
+    poster: '/assets/aistudio/enkon_session_schedule_poster.jpg',
+    title: 'Audit Schedule & Documentation Briefing',
+    description:
+      'On-site briefing aligning plant staff on audit timelines, department schedules, and required documentation.',
+    duration: '0:20',
+  },
+  {
+    id: 'reporting-evidence-session',
+    src: '/assets/aistudio/enkon_session_evidence_20s_muted.mp4',
+    poster: '/assets/aistudio/enkon_session_evidence_poster.jpg',
+    title: 'Sales & Reporting Audit Evidence Session',
+    description:
+      'Interactive review guiding teams through evidence collection for sales and management reporting audits.',
+    duration: '0:15',
+  },
+  {
+    id: 'team-management-briefing',
+    src: '/assets/aistudio/enkon_session_leadership_20s_muted.mp4',
+    poster: '/assets/aistudio/enkon_session_leadership_poster.jpg',
+    title: 'Team Management & Compliance Briefing',
+    description:
+      'Leadership discussion strengthening accountability, operational coordination, and ongoing compliance habits.',
+    duration: '0:20',
+  },
+];
+
 export function AboutSection() {
   const [activeSlide, setActiveSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
@@ -386,6 +464,89 @@ export function AboutSection() {
                       ))}
                     </div>
                   ))}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* On-Site Session Videos */}
+          <div className="mt-16 pt-14 border-t border-border">
+            <div className="flex items-center gap-3 mb-2">
+              <span aria-hidden="true" className="h-px w-6 bg-accent" />
+              <p className="text-xs font-semibold tracking-wider text-primary">
+                On-Site Video Highlights
+              </p>
+            </div>
+            <h3 className="text-2xl sm:text-[1.75rem] font-semibold tracking-tight text-navy leading-[1.2]">
+              Live ISO Audit &amp; Training Sessions
+            </h3>
+
+            <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+              {LANDSCAPE_SESSION_VIDEOS.map((video) => (
+                <div
+                  key={video.id}
+                  className="card-editorial rounded-2xl overflow-hidden border border-border bg-surface p-2 sm:p-2.5 flex flex-col"
+                >
+                  <div className="rounded-xl overflow-hidden bg-black">
+                    <video
+                      src={video.src}
+                      poster={video.poster}
+                      controls
+                      muted
+                      playsInline
+                      preload="none"
+                      aria-label={video.title}
+                      className="w-full aspect-video object-cover bg-black block"
+                    >
+                      Your browser does not support embedded video playback.
+                    </video>
+                  </div>
+                  <div className="px-3 pt-3 pb-1.5 flex-1">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <p className="text-sm font-semibold text-navy">{video.title}</p>
+                      <span className="font-mono text-[11px] text-ink-muted tabular-nums shrink-0">
+                        {video.duration}
+                      </span>
+                    </div>
+                    <p className="mt-0.5 text-xs text-ink-muted leading-relaxed">
+                      {video.description}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {PORTRAIT_SESSION_VIDEOS.map((video) => (
+                <div
+                  key={video.id}
+                  className="card-editorial rounded-2xl overflow-hidden border border-border bg-surface p-2 sm:p-2.5 flex flex-col"
+                >
+                  <div className="rounded-xl overflow-hidden bg-black">
+                    <video
+                      src={video.src}
+                      poster={video.poster}
+                      controls
+                      muted
+                      playsInline
+                      preload="none"
+                      aria-label={video.title}
+                      className="w-full aspect-[9/16] object-cover bg-black block"
+                    >
+                      Your browser does not support embedded video playback.
+                    </video>
+                  </div>
+                  <div className="px-3 pt-3 pb-1.5 flex-1">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <p className="text-sm font-semibold text-navy">{video.title}</p>
+                      <span className="font-mono text-[11px] text-ink-muted tabular-nums shrink-0">
+                        {video.duration}
+                      </span>
+                    </div>
+                    <p className="mt-0.5 text-xs text-ink-muted leading-relaxed">
+                      {video.description}
+                    </p>
+                  </div>
                 </div>
               ))}
             </div>

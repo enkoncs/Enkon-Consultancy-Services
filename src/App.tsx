@@ -5,11 +5,11 @@ import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
-import { ProcessSection } from './components/ProcessSection';
 import { ServicesSection } from './components/ServicesSection';
 import { CONSULTATION_STANDARDS } from './data/enkonData';
 
-const HOME_SECTION_IDS = ['hero', 'services', 'about', 'process', 'contact'] as const;
+const HOME_SECTION_IDS = ['hero', 'services', 'about', 'contact'] as const;
+const DEFAULT_TEAM_SIZE = '21–50 employees';
 
 export default function App() {
   const [showBlog, setShowBlog] = useState<boolean>(
@@ -19,7 +19,6 @@ export default function App() {
   const [selectedStandard, setSelectedStandard] = useState<string>(
     CONSULTATION_STANDARDS[0]
   );
-  const [selectedTeamSize, setSelectedTeamSize] = useState<string>('21–50 employees');
 
   useEffect(() => {
     const handleHashChange = () => {
@@ -108,15 +107,6 @@ export default function App() {
     [scrollToSection]
   );
 
-  const handleApplyEstimate = useCallback(
-    (standardLabel: string, teamSizeLabel: string) => {
-      setSelectedStandard(standardLabel);
-      setSelectedTeamSize(teamSizeLabel);
-      scrollToSection('contact');
-    },
-    [scrollToSection]
-  );
-
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Header
@@ -138,10 +128,9 @@ export default function App() {
             />
             <ServicesSection onSelectStandard={handleSelectStandard} />
             <AboutSection />
-            <ProcessSection onApplyEstimate={handleApplyEstimate} />
             <ContactSection
               preselectedStandard={selectedStandard}
-              preselectedTeamSize={selectedTeamSize}
+              preselectedTeamSize={DEFAULT_TEAM_SIZE}
             />
           </>
         )}

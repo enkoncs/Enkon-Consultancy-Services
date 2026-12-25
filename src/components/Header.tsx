@@ -24,7 +24,6 @@ function WhatsAppIcon({ className = 'w-4 h-4' }: { className?: string }) {
 const NAV_ITEMS = [
   { id: 'services', label: 'Services' },
   { id: 'about', label: 'About' },
-  { id: 'process', label: 'Process' },
   { id: 'blog', label: 'Blog' },
   { id: 'contact', label: 'Contact' },
 ] as const;
