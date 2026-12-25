@@ -211,7 +211,7 @@ export function ContactSection({
   return (
     <section id="contact" className="py-24 bg-muted">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
           {/* Left Column: Contact / Consultation Overview */}
           <div className="lg:col-span-6">
             <div className="flex items-center gap-3 mb-4">
@@ -320,18 +320,34 @@ export function ContactSection({
               </div>
             </div>
 
-            {/* Matted Client Team Photo Below Contact Info */}
-            <div className="card-editorial mt-9 rounded-2xl overflow-hidden border border-border bg-surface p-2">
-              <div className="rounded-xl overflow-hidden">
-                <img
-                  src={ENKON_IMAGES.contact}
-                  alt="Rohan T. Consultant with a client team following an on-site ISO consultancy and audit session"
-                  width={1600}
-                  height={1200}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full aspect-[4/3] object-cover object-center block"
-                />
+            {/* Matted Client Team & Office Entrance Photos Side by Side */}
+            <div className="mt-9 grid grid-cols-1 sm:grid-cols-2 gap-4 items-center justify-items-center">
+              <div className="card-editorial w-full rounded-2xl overflow-hidden border border-border bg-surface p-2">
+                <div className="rounded-xl overflow-hidden flex items-center justify-center">
+                  <img
+                    src={ENKON_IMAGES.contact}
+                    alt="Rohan T. Consultant with a client team following an on-site ISO consultancy and audit session"
+                    width={1600}
+                    height={1200}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-[1000px] h-[200px] object-cover object-center mx-auto block"
+                  />
+                </div>
+              </div>
+
+              <div className="card-editorial w-full rounded-2xl overflow-hidden border border-border bg-surface p-2">
+                <div className="rounded-xl overflow-hidden flex items-center justify-center">
+                  <img
+                    src="/assets/aistudio/Modern_ENKON_Consultancy_Office_Entrance_247d51cb.png"
+                    alt="Modern glass entrance and reception of Enkon Consultancy Services office"
+                    width={1536}
+                    height={1024}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full aspect-[4/3] object-cover object-center mx-auto block"
+                  />
+                </div>
               </div>
             </div>
           </div>
