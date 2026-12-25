@@ -80,6 +80,61 @@ const PORTRAIT_SESSION_VIDEOS: SessionVideo[] = [
   },
 ];
 
+function AutoPlayVideo({
+  video,
+  aspectClass,
+}: {
+  video: SessionVideo;
+  aspectClass: string;
+}) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el) return;
+    el.muted = true;
+
+    if (typeof IntersectionObserver === 'undefined') {
+      el.play().catch(() => {});
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            el.muted = true;
+            el.play().catch(() => {});
+          } else {
+            el.pause();
+          }
+        });
+      },
+      { threshold: 0.25 },
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <video
+      ref={videoRef}
+      src={video.src}
+      poster={video.poster}
+      controls
+      muted
+      loop
+      playsInline
+      preload="metadata"
+      aria-label={video.title}
+      className={`w-full ${aspectClass} object-cover bg-black block`}
+    >
+      Your browser does not support embedded video playback.
+    </video>
+  );
+}
+
 export function AboutSection() {
   const [activeSlide, setActiveSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
@@ -488,18 +543,7 @@ export function AboutSection() {
                   className="card-editorial rounded-2xl overflow-hidden border border-border bg-surface p-2 sm:p-2.5 flex flex-col"
                 >
                   <div className="rounded-xl overflow-hidden bg-black">
-                    <video
-                      src={video.src}
-                      poster={video.poster}
-                      controls
-                      muted
-                      playsInline
-                      preload="none"
-                      aria-label={video.title}
-                      className="w-full aspect-video object-cover bg-black block"
-                    >
-                      Your browser does not support embedded video playback.
-                    </video>
+                    <AutoPlayVideo video={video} aspectClass="aspect-video" />
                   </div>
                   <div className="px-3 pt-3 pb-1.5 flex-1">
                     <div className="flex items-baseline justify-between gap-2">
@@ -523,18 +567,7 @@ export function AboutSection() {
                   className="card-editorial rounded-2xl overflow-hidden border border-border bg-surface p-2 sm:p-2.5 flex flex-col"
                 >
                   <div className="rounded-xl overflow-hidden bg-black">
-                    <video
-                      src={video.src}
-                      poster={video.poster}
-                      controls
-                      muted
-                      playsInline
-                      preload="none"
-                      aria-label={video.title}
-                      className="w-full aspect-[9/16] object-cover bg-black block"
-                    >
-                      Your browser does not support embedded video playback.
-                    </video>
+                    <AutoPlayVideo video={video} aspectClass="aspect-[9/16]" />
                   </div>
                   <div className="px-3 pt-3 pb-1.5 flex-1">
                     <div className="flex items-baseline justify-between gap-2">
