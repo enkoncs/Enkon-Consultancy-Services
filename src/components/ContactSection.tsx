@@ -222,7 +222,7 @@ export function ContactSection({
             </div>
 
             <h2 className="text-3xl sm:text-[2.65rem] font-semibold tracking-tight text-navy text-balance leading-[1.14]">
-              Contact us today for ISO certification services.
+              Contact us Today for Product Certification | Regulatory Approvals | Testing &amp; Compliance | Documentation Support
             </h2>
 
             <p className="mt-5 text-base sm:text-[1.0625rem] text-ink-muted leading-relaxed max-w-xl">
