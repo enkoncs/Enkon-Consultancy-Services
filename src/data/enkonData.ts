@@ -936,3 +936,48 @@ export const CERTIFICATION_POSTERS: CertificationPoster[] = [
     alt: 'ENKON Consultancy Services — WPC ETA wireless and RF equipment approval on SARAL Sanchar portal',
   },
 ];
+
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
+export const MUMBAI_FAQS: FaqItem[] = [
+  {
+    id: 'why-enkon-mumbai',
+    question: 'Why choose Enkon Consultancy Services as your ISO consultant in Mumbai?',
+    answer:
+      'Enkon Consultancy Services has over 10 years of experience supporting 800+ organizations across Mumbai and India. Led by Rohan T. Consultant (Management Consultant, Lead Auditor & Business Coach), we handle gap analysis, practical documentation, staff training, internal audits, and certification audit coordination end to end.',
+  },
+  {
+    id: 'iso-standards-supported',
+    question: 'Which ISO standards do you provide consultancy for in Mumbai?',
+    answer:
+      'We provide consultancy, auditing, and certification support for ISO 9001:2015 (Quality), ISO 14001:2015 (Environmental), ISO 45001:2018 (Occupational Health & Safety), ISO/IEC 27001:2022 (Information Security), ISO 22000 & HACCP (Food Safety), and integrated multi-standard management systems.',
+  },
+  {
+    id: 'iso-timeline',
+    question: 'How long does ISO certification typically take?',
+    answer:
+      'Depending on your team size and standard, most organizations complete implementation and audit readiness in 6 to 14 weeks—typically 6–10 weeks for ISO 9001, 8–12 weeks for ISO 14001, 45001, or 22000, and 10–14 weeks for ISO/IEC 27001.',
+  },
+  {
+    id: 'consultancy-scope',
+    question: 'What is included in your ISO consultancy support?',
+    answer:
+      'Our end-to-end scope covers initial gap analysis, tailored policies and SOPs, employee awareness and internal auditor training, internal audits, management review support, corrective action closure, Stage 1 and Stage 2 external audit coordination, and ongoing surveillance readiness.',
+  },
+  {
+    id: 'product-certifications-trademark',
+    question: 'Do you also handle product certifications and Trademark filing in Mumbai?',
+    answer:
+      'Yes. Beyond ISO standards, Enkon supports product and regulatory approvals including BIS/ISI, BIS CRS, WPC ETA, CE Marking, RoHS, US FDA, G-Mark, FSSAI, CDSCO, EPR, PESO, CCOE, BEE Star Label, HACCP, WHO GMP, and complete Trademark application filing, objection replies, and hearings.',
+  },
+  {
+    id: 'areas-served',
+    question: 'Which locations around Mumbai and India do you serve?',
+    answer:
+      'Based in Mumbai, we work on-site and remotely with businesses across Mumbai, Thane, Navi Mumbai, Maharashtra, and industrial hubs throughout India.',
+  },
+];

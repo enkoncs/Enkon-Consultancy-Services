@@ -68,7 +68,8 @@ export function HeroSection({
             </h1>
 
             <p className="mt-5 text-lg sm:text-xl font-medium text-[#F4F1E8] leading-snug">
-              Consultancy and certification support across all ISO standards.
+              Leading ISO consultant in Mumbai &mdash; consultancy, auditing and certification
+              support across all ISO standards.
             </p>
 
             <p className="mt-4 text-base sm:text-lg leading-relaxed text-[#DCE4EB] max-w-2xl">

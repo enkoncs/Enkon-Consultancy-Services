@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { AboutSection } from './components/AboutSection';
 import { BlogSection } from './components/BlogSection';
 import { ContactSection } from './components/ContactSection';
+import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
@@ -128,6 +129,7 @@ export default function App() {
             />
             <ServicesSection onSelectStandard={handleSelectStandard} />
             <AboutSection />
+            <FaqSection />
             <ContactSection
               preselectedStandard={selectedStandard}
               preselectedTeamSize={DEFAULT_TEAM_SIZE}
