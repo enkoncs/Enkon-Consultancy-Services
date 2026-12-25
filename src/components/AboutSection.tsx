@@ -1,4 +1,4 @@
-import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Pause, Play, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { CERTIFICATION_POSTERS, GALLERY_PHOTOS } from '../data/enkonData';
 
@@ -269,122 +269,8 @@ export function AboutSection() {
           </div>
         </div>
 
-        {/* Customized ISO Certification Cost Estimate, Cost Factors & Certification Highlights */}
-        <div className="mt-16 pt-14 border-t border-border space-y-14">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-            {/* Left: Customized Cost Estimate Panel */}
-          <div className="lg:col-span-5 relative overflow-hidden rounded-2xl bg-navy text-white p-7 sm:p-9 flex flex-col justify-between shadow-sm">
-            <div
-              aria-hidden="true"
-              className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-accent via-accent-light to-primary"
-            />
-            <div>
-              <div className="flex items-center gap-3 mb-3">
-                <span aria-hidden="true" className="h-px w-6 bg-accent" />
-                <p className="text-xs font-semibold tracking-wider text-accent-light">
-                  Transparent Pricing
-                </p>
-              </div>
-              <h3 className="text-2xl sm:text-[1.75rem] font-semibold tracking-tight text-white leading-[1.2]">
-                Get a Customized ISO Certification Cost Estimate
-              </h3>
-
-              <p className="mt-5 text-sm sm:text-[0.9375rem] text-white/85 leading-relaxed">
-                Share your project requirements with us, including your organization size, number
-                of employees, teams, locations, and scope of services. Our experts will provide a
-                detailed written cost estimate tailored to your business needs.
-              </p>
-
-              <p className="mt-4 text-sm sm:text-[0.9375rem] text-white/80 leading-relaxed">
-                From the initial gap assessment and documentation to certification support and
-                annual maintenance, ENKON guides you through every stage with transparent pricing,
-                clear deliverables, and no hidden surprises.
-              </p>
-            </div>
-
-            <div className="mt-8 pt-6 border-t border-white/15">
-              <a
-                href="#contact"
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-[#111C14] bg-accent hover:bg-accent-light rounded-lg transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-light"
-              >
-                <span>Request Written Cost Estimate</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </a>
-            </div>
-          </div>
-
-          {/* Right: Factors Affecting ISO Certification Costs in India */}
-          <div className="lg:col-span-7 card-editorial relative overflow-hidden rounded-2xl bg-surface border border-border p-7 sm:p-9 flex flex-col justify-between">
-            <div
-              aria-hidden="true"
-              className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-primary via-accent to-navy opacity-85"
-            />
-            <div>
-              <div className="flex items-center gap-3 mb-3">
-                <span aria-hidden="true" className="h-px w-6 bg-accent" />
-                <p className="text-xs font-semibold tracking-wider text-primary">
-                  Cost Breakdown Guide
-                </p>
-              </div>
-              <h3 className="text-2xl sm:text-[1.75rem] font-semibold tracking-tight text-navy leading-[1.2]">
-                Factors Affecting ISO Certification Costs in India
-              </h3>
-              <p className="mt-3 text-sm sm:text-base text-ink-muted leading-relaxed">
-                The cost of ISO certification depends on several factors, including:
-              </p>
-
-              <ol className="mt-6 divide-y divide-border/80 border-t border-border/80">
-                <li className="py-5 flex items-start gap-4">
-                  <span className="font-mono text-xs font-semibold text-accent pt-1 shrink-0 tabular-nums">
-                    01.
-                  </span>
-                  <div>
-                    <h4 className="text-base sm:text-lg font-semibold text-navy">
-                      Organization Size
-                    </h4>
-                    <p className="mt-1.5 text-sm text-ink-muted leading-relaxed">
-                      The size of the organization, number of employees, operational locations, and
-                      complexity of business activities.
-                    </p>
-                  </div>
-                </li>
-
-                <li className="py-5 flex items-start gap-4">
-                  <span className="font-mono text-xs font-semibold text-accent pt-1 shrink-0 tabular-nums">
-                    02.
-                  </span>
-                  <div>
-                    <h4 className="text-base sm:text-lg font-semibold text-navy">
-                      Industry Risk Factors
-                    </h4>
-                    <p className="mt-1.5 text-sm text-ink-muted leading-relaxed">
-                      High-risk industries such as healthcare, food processing, and manufacturing may
-                      require additional audit time, detailed documentation, and compliance
-                      assessments.
-                    </p>
-                  </div>
-                </li>
-
-                <li className="pt-5 flex items-start gap-4">
-                  <span className="font-mono text-xs font-semibold text-accent pt-1 shrink-0 tabular-nums">
-                    03.
-                  </span>
-                  <div>
-                    <h4 className="text-base sm:text-lg font-semibold text-navy">
-                      Certification Type
-                    </h4>
-                    <p className="mt-1.5 text-sm text-ink-muted leading-relaxed">
-                      Costs vary depending on whether an organization requires certification for a
-                      single ISO standard or an integrated management system covering multiple
-                      standards.
-                    </p>
-                  </div>
-                </li>
-              </ol>
-            </div>
-          </div>
-          </div>
-
+        {/* Certification Highlights */}
+        <div className="mt-16 pt-14 border-t border-border">
           {/* Horizontal Auto-Scrolling Certification Posters */}
           <div>
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
